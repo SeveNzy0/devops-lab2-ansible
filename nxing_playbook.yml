@@ -1,0 +1,21 @@
+name: Install and configure nginx and PHP
+  hosts: webservers
+  become: true
+
+  tasks:
+    - name: Install nginx and PHP
+      apt:
+        name:
+          -nginx
+          -php
+        state: present
+    - name : Enable nginx at system startup
+      systemd:
+        name: nginx
+        enabled: yes
+
+    - name: Start nginx service
+      systemd:
+        name: nginx
+        state: started
+
